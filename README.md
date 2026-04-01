@@ -5,7 +5,7 @@ Loads raw patient CSV data into PostgreSQL and transforms it into a FHIR-compati
 ## Prerequisites
 
 - Python 3.10+
-- PostgreSQL running on `localhost:5432`
+- PostgreSQL running on `localhost`
 
 ## Setup
 
