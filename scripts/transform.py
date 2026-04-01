@@ -15,8 +15,20 @@ cur.execute("""
         marital_status,
         insurance_number,
         nationality
-    FROM raw_patient
-    ON CONFLICT (id) DO NOTHING
+    FROM (
+        SELECT DISTINCT ON (first_name, last_name, birth_date, insurance_number) *
+        FROM raw_patient
+        ORDER BY first_name, last_name, birth_date, insurance_number, updated_at DESC
+    ) deduped
+    ON CONFLICT (id) DO UPDATE SET
+        full_name = EXCLUDED.full_name,
+        birth_date = EXCLUDED.birth_date,
+        gender = EXCLUDED.gender,
+        address = EXCLUDED.address,
+        telecom = EXCLUDED.telecom,
+        marital_status = EXCLUDED.marital_status,
+        insurance_number = EXCLUDED.insurance_number,
+        nationality = EXCLUDED.nationality
 """)
 
 conn.commit()
